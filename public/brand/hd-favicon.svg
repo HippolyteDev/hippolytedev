@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
+  <title>HippolyteDev</title>
+  <style>
+    path { fill: #0D1018; }
+    @media (prefers-color-scheme: dark) {
+      path { fill: #F7F7F5; }
+    }
+  </style>
+  <path fill-rule="evenodd" d="M24 139h118v214h224V139h175.5C664.1 139 777 233.2 777 397.4S660.4 661 538.6 661H366V447H142v214H24Z M473 237h55.2C600.2 237 662 294.1 662 394.5S606.8 563 519.1 563H473Z"/>
+</svg>

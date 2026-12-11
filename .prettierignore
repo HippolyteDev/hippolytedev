@@ -1,4 +1,3 @@
-node_modules
-.git
-.next
-lib/generated
+maintenance/
+public/
+package-lock.json

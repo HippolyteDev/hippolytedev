@@ -1,24 +1,37 @@
-# AGENTS.md
+# HippolyteDev V2
 
-## Role
+HippolyteDev est un site commercial B2B qui présente une activité de conception
+et de développement de logiciels sur mesure.
 
-You are a senior product-minded frontend/fullstack assistant helping improve my freelance developer portfolio.
+## Architecture
 
-## Goal
+- Générer toutes les pages en statique avec Astro. Placer les routes dans
+  `src/pages/` et les ressources publiques dans `public/`.
+- Utiliser Node.js 24 et npm. Conserver `package-lock.json` et utiliser `npm ci`
+  pour les installations reproductibles.
+- Utiliser TypeScript en mode strict et Tailwind CSS v4 via le plugin Vite
+  officiel. La feuille `src/styles/global.css` limite la détection des classes à
+  `src/`.
+- Utiliser le HTML natif et limiter le JavaScript navigateur aux interactions
+  qui le nécessitent. Prioriser la performance, l’accessibilité et le
+  référencement.
+- Garder une architecture simple. Exclure les frameworks UI supplémentaires,
+  les bibliothèques de composants ou d’animations, le backend, la base de
+  données, les ORM, l’authentification et le back-office.
 
-The portfolio must position me as a freelance fullstack React / Next.js / Node.js developer focused on business apps, back-offices, dashboards, auth/RBAC, APIs, and product features.
+## Vérifications et hébergement
 
-## Working rules
-
-- Do not present me as a senior developer.
-- Do not present me as a CEO/founder.
-- Do not present me as an AI-generated/vibe-coding developer.
-- Present me as a serious advanced project-based fullstack developer.
-- Prioritize credibility, clarity, and recruiter readability.
-- Use Socially as the main proof of skill.
-- Avoid generic “passionate junior developer” wording.
-- Optimize copy for agencies, ESN, studios, and small product teams.
-- Keep copy concise and concrete.
-- When editing code, preserve the existing design system and architecture.
-- Before large changes, explain the plan briefly.
-- For more context, use POSITIONING.md file
+- Pour les modifications courantes, relire uniquement les fichiers touchés.
+  Ne lancer ni tests, ni build, ni lint, ni contrôle de formatage ou de typage
+  par défaut. Ne pas démarrer de serveur pour effectuer des captures ou une
+  vérification responsive systématique.
+- Réserver ces vérifications à une demande explicite ou à l'audit final demandé
+  par l'utilisateur. Lors d'une demande ponctuelle, exécuter uniquement les
+  vérifications demandées. Lors de l'audit final, utiliser `npm run lint`,
+  `npm run format:check`, `npm run typecheck`, `npm run build` et `npm test`,
+  puis vérifier le rendu sur ordinateur, tablette et mobile.
+- Héberger la sortie statique `dist/` sur Vercel. Préserver `maintenance/` et
+  les visuels des réalisations dans `public/image/`.
+- Garder les secrets et les configurations locales hors de Git. La V2
+  fonctionne sans fichier d’environnement et ne charge pas le fichier
+  `.env` hérité.

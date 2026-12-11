@@ -1,0 +1,36 @@
+---
+import "../styles/global.css";
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta
+      name="description"
+      content="HippolyteDev conçoit et développe des logiciels sur mesure pour centraliser vos informations et simplifier le traitement de vos demandes et dossiers."
+    />
+    <meta name="theme-color" content="#F7F7F5" />
+    <link rel="icon" type="image/svg+xml" href="/brand/hd-favicon.svg" />
+    <link
+      rel="preload"
+      href="/fonts/geist-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin="anonymous"
+    />
+    <title>HippolyteDev | Solutions logicielles métier</title>
+  </head>
+  <body id="accueil">
+    <a class="skip-link" href="#contenu">
+      Aller au contenu
+    </a>
+    <SiteHeader />
+    <slot />
+    <SiteFooter />
+  </body>
+</html>

@@ -1,5 +1,33 @@
+# Dépendances et fichiers générés
 node_modules/
-.next/
-lib/generated/
+dist/
+.astro/
+.cache/
+*.tsbuildinfo
+*.log
+
+# Environnements et configurations locales
 .env
-.env*.local
+.env.*
+!.env.example
+.envrc
+.npmrc
+.vercel/
+.vscode/
+.idea/
+.agents/
+.codex/
+.aws/
+*.local
+*.key
+*.pem
+*.p12
+*.pfx
+
+# Rapports et données Playwright
+test-results/
+playwright-report/
+playwright/.cache/
+playwright/.auth/
+
+.DS_Store

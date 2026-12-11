@@ -1,0 +1,195 @@
+---
+const documents = [
+  { name: "Devis signé", received: true },
+  { name: "Extrait Kbis", received: true },
+  { name: "Attestation d’assurance", received: false },
+];
+
+const history = [
+  { time: "09:14", event: "Demande reçue par e-mail" },
+  { time: "09:15", event: "Informations extraites" },
+  { time: "09:15", event: "Contrôle : 1 pièce manquante" },
+  { time: "09:16", event: "Relance envoyée au client" },
+];
+---
+
+<figure class="hero-visual case-file">
+  <div class="case-file-panel">
+    <div class="case-file-header">
+      <div>
+        <p class="eyebrow case-file-id">Dossier DEM-2041</p>
+        <h2>Société Durand</h2>
+      </div>
+      <p class="case-file-status">Pièce manquante</p>
+    </div>
+
+    <div class="case-file-body">
+      <div>
+        <h3 id="illustration-documents">Pièces du dossier</h3>
+        <ul
+          class="case-file-list documents"
+          role="list"
+          aria-labelledby="illustration-documents"
+        >
+          {documents.map(({ name, received }) => (
+            <li>
+              <span
+                class:list={["document-mark", { received }]}
+                aria-hidden="true"
+              />
+              <span>
+                {name}
+                <span class="sr-only">
+                  {" "}
+                  — {received ? "Reçue" : "Manquante"}
+                </span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <h3 id="illustration-history">Historique</h3>
+        <ol
+          class="case-file-list history"
+          role="list"
+          aria-labelledby="illustration-history"
+        >
+          {history.map(({ time, event }) => (
+            <li>
+              <time datetime={time}>{time}</time>
+              <span>{event}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+
+    <p class="case-file-footer">En attente de validation</p>
+  </div>
+  <figcaption>Illustration d’un processus métier automatisé.</figcaption>
+</figure>
+
+<style>
+  .case-file {
+    min-width: 0;
+    color: var(--color-ink);
+    font-size: 0.8125rem;
+    line-height: 1.35;
+  }
+
+  .case-file-panel {
+    padding-inline: 1rem;
+    border: var(--rule);
+    background-color: var(--color-porcelain);
+  }
+
+  .case-file-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.6rem 0.75rem;
+    padding-block: 1rem;
+    border-bottom: var(--rule);
+  }
+
+  .case-file-id {
+    margin-bottom: 0.3rem;
+    color: var(--color-charcoal);
+    font-size: 0.67rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  h2 {
+    font-size: 1.375rem;
+    line-height: 1.1;
+    letter-spacing: -0.035em;
+    text-wrap: wrap;
+  }
+
+  .case-file-status {
+    padding: 0.3rem 0.5rem;
+    border: 1px solid var(--color-ink);
+    font-size: 0.75rem;
+    font-weight: 550;
+  }
+
+  .case-file-body {
+    display: grid;
+    gap: 0.75rem;
+    padding-block: 0.875rem;
+  }
+
+  .case-file-body > div + div {
+    padding-top: 0.75rem;
+    border-top: var(--rule);
+  }
+
+  h3 {
+    margin-bottom: 0.25rem;
+    font-size: 0.875rem;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    text-wrap: wrap;
+  }
+
+  .case-file-list li {
+    display: grid;
+    align-items: baseline;
+    gap: 0.45rem;
+    padding-block: 0.4rem;
+  }
+
+  .case-file-list li + li {
+    border-top: var(--rule);
+  }
+
+  .documents li {
+    grid-template-columns: max-content minmax(0, 1fr);
+  }
+
+  .document-mark {
+    width: 0.5rem;
+    height: 0.5rem;
+    border: 1px solid var(--color-ink);
+    border-radius: 50%;
+  }
+
+  .document-mark.received {
+    background-color: var(--color-ink);
+  }
+
+  .history li {
+    grid-template-columns: max-content minmax(0, 1fr);
+  }
+
+  time {
+    color: var(--color-charcoal);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .case-file-footer {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding-block: 0.7rem;
+    border-top: var(--rule);
+    font-weight: 600;
+  }
+
+  .case-file-footer::before {
+    width: 0.5rem;
+    height: 0.5rem;
+    flex: none;
+    border-radius: 50%;
+    background-color: currentColor;
+    content: "";
+  }
+
+  figcaption {
+    margin-top: 0.55rem;
+    color: var(--color-charcoal);
+    font-size: 0.75rem;
+  }
+</style>

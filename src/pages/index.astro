@@ -1,0 +1,341 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import CaseFileIllustration from "../components/CaseFileIllustration.astro";
+
+const difficulties = [
+  "Vos informations sont dispersées entre e-mails, fichiers Excel et différents logiciels.",
+  "Vos équipes répètent des tâches manuelles qui pourraient être automatisées.",
+  "Le traitement des demandes et des dossiers prend trop de temps.",
+  "Le suivi manque de visibilité et certaines actions risquent d’être oubliées.",
+  "Vos processus limitent votre capacité à absorber la croissance de l’activité.",
+];
+
+const levers = [
+  {
+    title: "Centralisation",
+    text: "Rassemblez les demandes, documents et informations utiles dans un espace partagé par les personnes qui en ont besoin.",
+  },
+  {
+    title: "Automatisation",
+    text: "Déclenchez les tâches et les relances récurrentes au bon moment, selon vos règles de gestion.",
+  },
+  {
+    title: "Intelligence artificielle",
+    text: "Utilisez l’IA là où elle facilite le travail, par exemple pour extraire des informations d’un document avant leur contrôle.",
+  },
+];
+
+const uses = [
+  {
+    title: "Traitement des commandes",
+    text: "Rassemblez les commandes reçues par différents canaux. L’IA peut en extraire les informations pour faciliter leur contrôle et leur suivi.",
+    flow: "Réception → Extraction → Contrôle",
+  },
+  {
+    title: "Gestion des dossiers",
+    text: "Centralisez les documents, identifiez les pièces manquantes et déclenchez les relances automatiquement.",
+    flow: "Collecte → Vérification → Relance",
+  },
+  {
+    title: "Espace client",
+    text: "Permettez à vos clients de déposer leurs demandes, de transmettre leurs documents et de suivre leur traitement en autonomie.",
+    flow: "Dépôt → Transmission → Suivi",
+  },
+];
+
+const steps = [
+  "Analyse du besoin",
+  "Cadrage",
+  "Conception et développement",
+  "Tests et validation",
+  "Mise en service",
+];
+
+const commitments = [
+  "Reprise de vos données existantes.",
+  "Livraisons par étapes et validations intermédiaires.",
+  "Documentation et accompagnement à la prise en main.",
+  "Droits sur le code définis contractuellement.",
+  "Maintenance proposée après la livraison.",
+];
+---
+
+<SiteLayout>
+  <main id="contenu" tabindex="-1">
+    <section class="frame hero" aria-labelledby="titre-accueil">
+      <div class="hero-copy">
+        <p class="eyebrow section-label">Solutions logicielles métier</p>
+        <h1 id="titre-accueil">
+          Optimisez le traitement de vos demandes et dossiers grâce à un
+          logiciel sur mesure.
+        </h1>
+        <p class="hero-intro">
+          Centralisez vos informations, automatisez vos processus et exploitez
+          la puissance de l’intelligence artificielle pour augmenter la
+          capacité de traitement de votre entreprise.
+        </p>
+        <div class="actions">
+          <a class="button" href="#contact">
+            Échangeons sur votre besoin <span aria-hidden="true">↗</span>
+          </a>
+          <a class="text-link" href="#realisations">
+            Voir les réalisations <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+        <p class="hero-reassurance">
+          Premier échange gratuit et sans engagement.
+        </p>
+      </div>
+      <CaseFileIllustration />
+    </section>
+
+    <section
+      class="frame section-space problems"
+      aria-labelledby="titre-difficultes"
+    >
+      <div>
+        <p class="eyebrow section-label">Problématiques opérationnelles</p>
+        <h2 id="titre-difficultes">
+          Votre entreprise rencontre-t-elle ces difficultés&nbsp;?
+        </h2>
+      </div>
+      <ul class="editorial-list">
+        {difficulties.map((difficulty) => (
+          <li>{difficulty}</li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="solution section-space" aria-labelledby="titre-solution">
+      <div class="frame">
+        <div class="solution-intro">
+          <div>
+            <p class="eyebrow section-label">La solution</p>
+            <h2 id="titre-solution">
+              Un logiciel adapté au fonctionnement de votre entreprise.
+            </h2>
+          </div>
+          <div class="solution-copy">
+            <p class="body-large">
+              HippolyteDev conçoit et développe des logiciels adaptés à vos
+              besoins et à vos processus pour simplifier et optimiser le
+              traitement quotidien de vos demandes et dossiers, de leur
+              réception jusqu'à leur résolution.
+            </p>
+            <div class="solution-data">
+              <h3>Changez de logiciel, pas de données.</h3>
+              <p>
+                La reprise de vos données existantes s'effectue à partir de
+                copies, sans modification des fichiers originaux. Elles sont
+                structurées, importées et vérifiées avant la mise en service de
+                votre nouveau logiciel.
+              </p>
+            </div>
+          </div>
+        </div>
+        <dl class="levers">
+          {levers.map(({ title, text }) => (
+            <div>
+              <dt>{title}</dt>
+              <dd>{text}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+
+    <section
+      class="frame section-space case-study"
+      id="realisations"
+      aria-labelledby="titre-damien"
+    >
+      <div class="case-copy">
+        <p class="eyebrow section-label">Étude de cas</p>
+        <h2 id="titre-damien">Damien Joue</h2>
+        <p class="body-large">
+          Un projet de logiciel sur mesure pour une association.
+        </p>
+        <dl class="case-notes">
+          <div>
+            <dt>Contexte et problématique</dt>
+            <dd>
+              Présentation de l’association et du besoin initial à intégrer.
+            </dd>
+          </div>
+          <div>
+            <dt>Logiciel développé</dt>
+            <dd>Périmètre de la solution à documenter.</dd>
+          </div>
+          <div>
+            <dt>Bénéfices constatés</dt>
+            <dd>À documenter après validation avec l’association.</dd>
+          </div>
+        </dl>
+        <p class="pending-link">Étude de cas complète · à venir</p>
+      </div>
+      <figure class="case-media">
+        <div class="placeholder case-placeholder">
+          <div class="placeholder-inset">
+            <span>Damien Joue</span>
+            <span class="eyebrow">Captures du logiciel à intégrer</span>
+          </div>
+        </div>
+        <figcaption>
+          Emplacement provisoire réservé aux captures réelles.
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="section-space dark-panel" aria-labelledby="titre-benefices">
+      <div class="frame">
+        <h2 class="eyebrow section-label" id="titre-benefices">
+          Bénéfices économiques
+        </h2>
+        <div class="benefits">
+          <article>
+            <h3>Développer votre capacité de traitement</h3>
+            <p>
+              Traitez davantage de demandes, réduisez les délais et saisissez de
+              nouvelles opportunités sans mobiliser proportionnellement plus de
+              ressources.
+            </p>
+          </article>
+          <article>
+            <h3>Préserver votre rentabilité</h3>
+            <p>
+              Réduisez le temps consacré aux tâches administratives, maîtrisez
+              vos coûts de traitement et facilitez la gestion des dossiers.
+            </p>
+          </article>
+        </div>
+        <ul class="benefit-notes">
+          <li>Des informations plus fiables</li>
+          <li>Un meilleur suivi des dossiers</li>
+          <li>Moins d’opportunités perdues</li>
+        </ul>
+      </div>
+    </section>
+
+    <section
+      class="frame section-space use-cases"
+      aria-labelledby="titre-usages"
+    >
+      <p class="eyebrow section-label">Cas d’usage concrets</p>
+      <h2 id="titre-usages">
+        Concrètement, que peut faire votre logiciel&nbsp;?
+      </h2>
+      <div class="uses">
+        {uses.map(({ title, text, flow }) => (
+          <article>
+            <h3>{title}</h3>
+            <p>{text}</p>
+            <p class="use-flow">{flow}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section
+      class="section-space method"
+      id="methode"
+      aria-labelledby="titre-methode"
+    >
+      <div class="frame">
+        <p class="eyebrow section-label">Méthode et engagements</p>
+        <h2 id="titre-methode">Du besoin à la mise en service.</h2>
+        <div class="method-body">
+          <div>
+            <h3>Les étapes du projet</h3>
+            <ol class="steps">
+              {steps.map((step, index) => (
+                <li>
+                  <span aria-hidden="true">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  {step}
+                </li>
+              ))}
+            </ol>
+            <div class="method-budget">
+              <h4>Un budget connu avant de vous engager.</h4>
+              <p>
+                Le premier échange est gratuit. Le cadrage permet de définir
+                précisément votre besoin et d'établir un devis détaillé à prix
+                fixe pour le périmètre validé.
+              </p>
+              <p>
+                Le développement ne débute qu'après votre validation de
+                l'ensemble des modalités du projet : périmètre, fonctionnalités,
+                budget et délais.
+              </p>
+            </div>
+          </div>
+          <div id="engagements" class="commitments">
+            <h3>Nos engagements</h3>
+            <ul>
+              {commitments.map((commitment) => (
+                <li>{commitment}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+        <p class="pending-link">
+          Découvrir notre méthode de travail <span aria-hidden="true">↗</span>
+        </p>
+      </div>
+    </section>
+
+    <section
+      class="frame section-space person"
+      aria-labelledby="titre-interlocuteur"
+    >
+      <figure class="portrait">
+        <img
+          src="/brand/hippolyte-diallo.webp"
+          alt="Portrait d’Hippolyte Diallo"
+          width="960"
+          height="842"
+          loading="lazy"
+          decoding="async"
+        />
+      </figure>
+      <div>
+        <p class="eyebrow section-label">Votre interlocuteur</p>
+        <h2 id="titre-interlocuteur">Hippolyte Diallo</h2>
+        <p class="person-role">
+          Fondateur d’HippolyteDev
+          <br />
+          Concepteur-développeur de logiciels sur mesure.
+        </p>
+        <p class="body-large">
+          Développeur indépendant basé à Lyon, je suis votre interlocuteur du
+          premier échange à la prise en main. Nous étudions ensemble votre façon
+          de travailler pour concevoir un logiciel adapté au fonctionnement de
+          votre entreprise.
+        </p>
+      </div>
+    </section>
+
+    <section
+      class="contact dark-panel"
+      id="contact"
+      aria-labelledby="titre-contact"
+    >
+      <div class="frame contact-inner">
+        <h2 id="titre-contact">Échangeons sur votre besoin.</h2>
+        <div>
+          <p class="body-large">
+            Parlez-moi de vos demandes, dossiers ou tâches qui prennent trop de
+            temps. Nous examinerons ensemble les pistes d’amélioration.
+          </p>
+          <a
+            class="button button-light"
+            href="mailto:hippolyte.devweb@gmail.com"
+          >
+            Présenter mon besoin <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+</SiteLayout>

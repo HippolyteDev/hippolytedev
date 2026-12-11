@@ -1,0 +1,62 @@
+---
+const links = [
+  { href: "#accueil", label: "Accueil" },
+  { href: "#methode", label: "Méthode" },
+  { href: "#realisations", label: "Réalisations" },
+  { href: "#contact", label: "Contact" },
+];
+---
+
+<header class="site-header">
+  <div class="frame header-inner">
+    <a class="brand" href="#accueil" aria-label="HippolyteDev, accueil">
+      <img
+        class="brand-mark"
+        src="/brand/hd-monogram.webp"
+        alt=""
+        width="34"
+        height="26"
+      />
+      <img
+        class="brand-name"
+        src="/brand/hd-wordmark.webp"
+        alt=""
+        width="122"
+        height="24"
+      />
+    </a>
+    <nav class="desktop-nav" aria-label="Navigation principale">
+      {links.map(({ href, label }) => (
+        <a class:list={[href === "#contact" && "header-contact"]} href={href}>
+          {label}
+          {href === "#contact" && <span aria-hidden="true">↗</span>}
+        </a>
+      ))}
+    </nav>
+    <details class="mobile-nav">
+      <summary>Menu</summary>
+      <nav aria-label="Navigation mobile">
+        {links.map(({ href, label }) => (
+          <a href={href}>{label}</a>
+        ))}
+      </nav>
+    </details>
+  </div>
+</header>
+
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>(".mobile-nav");
+
+  menu?.addEventListener("click", (event) => {
+    if (event.target instanceof Element && event.target.closest("a")) {
+      menu.open = false;
+    }
+  });
+
+  menu?.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && menu.open) {
+      menu.open = false;
+      menu.querySelector("summary")?.focus();
+    }
+  });
+</script>
